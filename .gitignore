@@ -1,5 +1,11 @@
 node_modules
 dist
 .env
-apps/api/uploads/*
-!apps/api/uploads/.gitkeep
+apps/backend/uploads/*
+!apps/backend/uploads/.gitkeep
+
+*.tsbuildinfo
+!apps/backend/uploads/earth-wash.jpeg
+!apps/backend/uploads/water-lotion.jpeg
+!apps/backend/uploads/forest-candle.jpeg
+!apps/backend/uploads/ritual-set.jpeg

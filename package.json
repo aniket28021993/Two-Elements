@@ -1,1 +1,10 @@
-{"name":"two-elements-poc","private":true,"workspaces":["apps/*"],"scripts":{"dev":"concurrently \"npm run dev -w @two-elements/api\" \"npm run dev -w @two-elements/web\"","build":"npm run build -w @two-elements/api && npm run build -w @two-elements/web"},"devDependencies":{"concurrently":"^9.1.2"}}
+{
+  "name": "two-elements-commerce",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "npm run build -w @two-elements/dto && sh -c 'trap \"kill 0\" EXIT INT TERM; npm run dev -w @two-elements/backend & npm run dev -w @two-elements/frontend & wait'",
+    "build": "npm run build -w @two-elements/dto && npm run build -w @two-elements/backend && npm run build -w @two-elements/frontend",
+    "typecheck": "npm run build -w @two-elements/dto && npm run typecheck -w @two-elements/backend && npm run typecheck -w @two-elements/frontend"
+  }
+}
