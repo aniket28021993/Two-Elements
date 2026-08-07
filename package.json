@@ -1,1 +1,9 @@
-{"name":"two-elements-poc","private":true,"workspaces":["apps/*"],"scripts":{"dev":"concurrently \"npm run dev -w @two-elements/api\" \"npm run dev -w @two-elements/web\"","build":"npm run build -w @two-elements/api && npm run build -w @two-elements/web"},"devDependencies":{"concurrently":"^9.1.2"}}
+{
+  "name": "two-elements",
+  "private": true,
+  "scripts": {
+    "start": "npm start --prefix 01-angularapp",
+    "build": "npm run build --prefix 01-angularapp",
+    "test": "npm test --prefix 01-angularapp"
+  }
+}
