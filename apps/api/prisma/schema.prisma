@@ -1,6 +1,0 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
-model User { id String @id @default(cuid()); email String @unique; name String?; passwordHash String; createdAt DateTime @default(now()); orders Order[] }
-model Product { id String @id @default(cuid()); slug String @unique; name String; description String; category String; price Int; imageUrl String; createdAt DateTime @default(now()); items OrderItem[] }
-model Order { id String @id @default(cuid()); userId String?; email String; subtotal Int; shipping Int; total Int; status String @default("pending"); createdAt DateTime @default(now()); user User? @relation(fields:[userId],references:[id]); items OrderItem[] }
-model OrderItem { id String @id @default(cuid()); orderId String; productId String; quantity Int; unitPrice Int; order Order @relation(fields:[orderId],references:[id],onDelete:Cascade); product Product @relation(fields:[productId],references:[id]) }
