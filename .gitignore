@@ -6,3 +6,9 @@ bin/
 obj/
 *.user
 *.suo
+/.vs
+/Two Elements Digital/.vs/Two Elements Digital/config
+/Two Elements Digital/.vs/Two Elements Digital/DesignTimeBuild
+/Two Elements Digital/.vs/Two Elements Digital/FileContentIndex
+*.v2
+/Two Elements Digital/.vs/Two Elements Digital/v17
