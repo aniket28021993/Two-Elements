@@ -4,7 +4,7 @@ TWO ELEMENTS is split into an Angular storefront and a layered ASP.NET Core API.
 
 ## Project layout
 
-- `01-angularapp` — Angular 20 standalone web application, split into `core`, `layout`, `pages`, and reusable `shared` components
+- `01-angularapp` — Angular 20 standalone web application
 - `02-dotnetcore-controller` — ASP.NET Core API host and HTTP controllers
 - `03-dotnetcore-infrastructure` — application services and product repository
 - `04-dotnetcore-dto` — request and response contracts shared by the API layers
