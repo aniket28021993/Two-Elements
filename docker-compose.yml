@@ -1,7 +1,0 @@
-services:
-  postgres:
-    image: postgres:16-alpine
-    environment: { POSTGRES_USER: two_elements, POSTGRES_PASSWORD: two_elements, POSTGRES_DB: two_elements }
-    ports: ["5432:5432"]
-    volumes: ["postgres_data:/var/lib/postgresql/data"]
-volumes: { postgres_data: {} }
