@@ -1,14 +1,17 @@
+# Dependencies
 node_modules/
+
+# Angular build output and cache
 dist/
 .angular/
-.env
-bin/
-obj/
-*.user
-*.suo
-/.vs
-/Two Elements Digital/.vs/Two Elements Digital/config
-/Two Elements Digital/.vs/Two Elements Digital/DesignTimeBuild
-/Two Elements Digital/.vs/Two Elements Digital/FileContentIndex
-*.v2
-/Two Elements Digital/.vs/Two Elements Digital/v17
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
