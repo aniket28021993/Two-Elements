@@ -1,27 +1,79 @@
 <div class="announcement">FREE SHIPPING ON ORDERS $75+ <span></span> COMPLIMENTARY SAMPLES WITH EVERY ORDER</div>
+
 <header>
   <div class="header-row">
     <button class="menu-button" (click)="menuOpen.set(!menuOpen())" aria-label="Toggle menu">☰</button>
-    <div class="utility utility-left">⌕ Search　♧ Stores</div>
-    <a class="brand" routerLink="/">TWO ELEMENTS<small>EARTH · WATER</small></a>
-    <div class="utility">♙ Account　<button (click)="cartCount.update(n => n + 1)">♧ Cart ({{ cartCount() }})</button></div>
+    <div class="utility utility-left"><span>⌕</span> Search <span>♧</span> Stores</div>
+    <a class="brand" href="#">TWO ELEMENTS<small>EARTH · WATER</small></a>
+    <div class="utility"><span>♙</span> Account <button class="cart" (click)="addToCart()">♧ Cart ({{ cartCount() }})</button></div>
   </div>
   <nav [class.open]="menuOpen()">
-    <a routerLink="/shop" routerLinkActive="active" (click)="closeMenu()">SHOP ALL</a>
-    <a routerLink="/body-care" routerLinkActive="active" (click)="closeMenu()">BODY CARE</a>
-    <a routerLink="/candles" routerLinkActive="active" (click)="closeMenu()">CANDLES</a>
-    <a routerLink="/gift-sets" routerLinkActive="active" (click)="closeMenu()">GIFT SETS</a>
-    <a routerLink="/ritual-sets" routerLinkActive="active" (click)="closeMenu()">RITUAL SETS</a>
-    <a routerLink="/our-story" routerLinkActive="active" (click)="closeMenu()">OUR STORY</a>
-    <a routerLink="/ingredients" routerLinkActive="active" (click)="closeMenu()">INGREDIENTS</a>
-    <a routerLink="/journal" routerLinkActive="active" (click)="closeMenu()">JOURNAL</a>
+    <a href="#shop">SHOP ALL</a><a href="#shop">BODY CARE</a><a href="#shop">CANDLES</a><a href="#rituals">GIFT SETS</a>
+    <a href="#rituals">RITUAL SETS</a><a href="#story">OUR STORY</a><a href="#values">INGREDIENTS</a><a href="#journal">JOURNAL</a>
   </nav>
 </header>
-<router-outlet />
+
+<main>
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">RITUALS INSPIRED BY</p>
+      <h1>Earth <i>+</i><br>Water</h1>
+      <p class="lede">Thoughtful rituals, rooted in nature. Made to restore your skin, your space, and your sense of self.</p>
+      <a class="button" href="#shop">EXPLORE THE COLLECTION <b>→</b></a>
+    </div>
+    <div class="hero-label"><b>TWO<br>ELEMENTS</b><span>EARTH · WATER</span></div>
+  </section>
+
+  <section class="values" id="values">
+    <article><span>♧</span><div><b>Clean & Safe</b><small>Thoughtfully chosen ingredients</small></div></article>
+    <article><span>♙</span><div><b>Naturally Derived</b><small>Inspired by nature, made for you</small></div></article>
+    <article><span>◯</span><div><b>Hydrating & Nourishing</b><small>Deep hydration, lasting comfort</small></div></article>
+    <article><span>♡</span><div><b>Conscious by Choice</b><small>Better for you & the planet</small></div></article>
+  </section>
+
+  <section class="section" id="rituals">
+    <p class="eyebrow centered">SHOP BY RITUAL</p><h2>Find your everyday rhythm.</h2>
+    <div class="ritual-grid">
+      <a class="ritual morning" href="#shop"><div><span>01</span><h3>Morning Refresh</h3><p>Awaken your senses</p></div></a>
+      <a class="ritual night" href="#shop"><div><span>02</span><h3>Night Calm</h3><p>Unwind and find calm</p></div></a>
+      <a class="ritual earth" href="#shop"><div><span>03</span><h3>Earth Ritual</h3><p>Ground & restore</p></div></a>
+    </div>
+  </section>
+
+  <section class="section products" id="shop">
+    <div class="section-heading"><div><p class="eyebrow">NATURE, BOTTLED</p><h2>Ritual essentials.</h2></div><a href="#shop">VIEW ALL PRODUCTS →</a></div>
+    <div class="product-grid">
+      @for (product of products; track product.name) {
+        <article class="product-card">
+          <div class="product-image"><img [src]="product.image" [alt]="product.name">@if (product.badge) {<em>{{ product.badge }}</em>}<button aria-label="Add to favorites">♡</button></div>
+          <p>{{ product.note }}</p><h3>{{ product.name }}</h3><strong>${{ product.price }}.00</strong>
+          <button class="add" (click)="addToCart()">ADD TO CART <span>+</span></button>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-copy"><p class="eyebrow">OUR PHILOSOPHY</p><h2>Care that connects you<br>to what matters.</h2><p>Two Elements was born from a simple belief: the rituals we return to each day can help us feel grounded, restored, and whole.</p><a href="#values">OUR STORY →</a></div>
+    <div class="story-image"></div>
+  </section>
+
+  <section class="journal section" id="journal">
+    <p class="eyebrow centered">THE JOURNAL</p><h2>Notes from the elements.</h2>
+    <div class="journal-grid">
+      <article><div class="journal-img j1"></div><small>RITUALS · 5 MIN READ</small><h3>The art of slow living</h3><a href="#journal">READ STORY →</a></article>
+      <article><div class="journal-img j2"></div><small>INGREDIENTS · 6 MIN READ</small><h3>Why your skin loves botanicals</h3><a href="#journal">READ STORY →</a></article>
+      <article><div class="journal-img j3"></div><small>LIFESTYLE · 4 MIN READ</small><h3>Creating calm at home</h3><a href="#journal">READ STORY →</a></article>
+    </div>
+  </section>
+
+  <section class="newsletter"><div><p class="eyebrow">STAY IN THE RITUAL</p><h2>Slow moments, delivered.</h2></div>@if (subscribed()) {<p class="thanks">Thank you — you're on the list.</p>} @else {<form (submit)="$event.preventDefault(); subscribe(emailInput.value)"><input #emailInput type="email" placeholder="Enter your email" required><button>SUBSCRIBE</button></form>}</section>
+</main>
+
 <footer>
-  <div class="footer-brand"><a class="brand" routerLink="/">TWO ELEMENTS<small>EARTH · WATER</small></a><p>Rituals inspired by Earth + Water.<br>Made for everyday self-care.</p></div>
-  <div><b>SHOP</b><a routerLink="/shop">All Products</a><a routerLink="/body-care">Body Care</a><a routerLink="/candles">Candles</a><a routerLink="/gift-sets">Gift Sets</a></div>
-  <div><b>ABOUT</b><a routerLink="/our-story">Our Story</a><a routerLink="/ingredients">Ingredients</a><a routerLink="/journal">Journal</a></div>
+  <div class="footer-brand"><a class="brand" href="#">TWO ELEMENTS<small>EARTH · WATER</small></a><p>Rituals inspired by Earth + Water.<br>Made for everyday self-care.</p></div>
+  <div><b>SHOP</b><a href="#shop">All Products</a><a href="#shop">Body Care</a><a href="#shop">Candles</a><a href="#rituals">Gift Sets</a></div>
+  <div><b>ABOUT</b><a href="#story">Our Story</a><a href="#values">Ingredients</a><a href="#journal">Journal</a></div>
   <div><b>HELP</b><a href="#">FAQs</a><a href="#">Shipping & Returns</a><a href="#">Contact Us</a></div>
   <p class="copyright">© 2026 Two Elements. All Rights Reserved.</p>
 </footer>
