@@ -1,10 +1,16 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {}
+export class App {
+  readonly cartCount = signal(0);
+  readonly menuOpen = signal(false);
+
+  closeMenu(): void { this.menuOpen.set(false); }
+  incrementCart(): void { this.cartCount.update(count => count + 1); }
+}
