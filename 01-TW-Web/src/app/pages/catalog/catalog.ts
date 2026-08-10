@@ -14,8 +14,4 @@ export class Catalog {
     this.intro = route.snapshot.data['intro'];
     this.products = category === 'all' ? PRODUCTS : PRODUCTS.filter(product => product.category === category);
   }
-
-  addToCart(): void {
-    this.cart.update(count => count + 1);
-  }
 }
