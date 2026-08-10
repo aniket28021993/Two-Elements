@@ -1,9 +1,0 @@
-{
-  "name": "two-elements",
-  "private": true,
-  "scripts": {
-    "start": "npm start --prefix 01-angularapp",
-    "build": "npm run build --prefix 01-angularapp",
-    "test": "npm test --prefix 01-angularapp"
-  }
-}
