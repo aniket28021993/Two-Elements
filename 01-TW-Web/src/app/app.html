@@ -1,1 +1,27 @@
+<div class="announcement">FREE SHIPPING ON ORDERS $75+ <span></span> COMPLIMENTARY SAMPLES WITH EVERY ORDER</div>
+<header>
+  <div class="header-row">
+    <button class="menu-button" (click)="menuOpen.set(!menuOpen())" aria-label="Toggle menu">☰</button>
+    <div class="utility utility-left">⌕ Search　♧ Stores</div>
+    <a class="brand" routerLink="/">TWO ELEMENTS<small>EARTH · WATER</small></a>
+    <div class="utility">♙ Account　<button (click)="cartCount.update(n => n + 1)">♧ Cart ({{ cartCount() }})</button></div>
+  </div>
+  <nav [class.open]="menuOpen()">
+    <a routerLink="/shop" routerLinkActive="active" (click)="closeMenu()">SHOP ALL</a>
+    <a routerLink="/body-care" routerLinkActive="active" (click)="closeMenu()">BODY CARE</a>
+    <a routerLink="/candles" routerLinkActive="active" (click)="closeMenu()">CANDLES</a>
+    <a routerLink="/gift-sets" routerLinkActive="active" (click)="closeMenu()">GIFT SETS</a>
+    <a routerLink="/ritual-sets" routerLinkActive="active" (click)="closeMenu()">RITUAL SETS</a>
+    <a routerLink="/our-story" routerLinkActive="active" (click)="closeMenu()">OUR STORY</a>
+    <a routerLink="/ingredients" routerLinkActive="active" (click)="closeMenu()">INGREDIENTS</a>
+    <a routerLink="/journal" routerLinkActive="active" (click)="closeMenu()">JOURNAL</a>
+  </nav>
+</header>
 <router-outlet />
+<footer>
+  <div class="footer-brand"><a class="brand" routerLink="/">TWO ELEMENTS<small>EARTH · WATER</small></a><p>Rituals inspired by Earth + Water.<br>Made for everyday self-care.</p></div>
+  <div><b>SHOP</b><a routerLink="/shop">All Products</a><a routerLink="/body-care">Body Care</a><a routerLink="/candles">Candles</a><a routerLink="/gift-sets">Gift Sets</a></div>
+  <div><b>ABOUT</b><a routerLink="/our-story">Our Story</a><a routerLink="/ingredients">Ingredients</a><a routerLink="/journal">Journal</a></div>
+  <div><b>HELP</b><a href="#">FAQs</a><a href="#">Shipping & Returns</a><a href="#">Contact Us</a></div>
+  <p class="copyright">© 2026 Two Elements. All Rights Reserved.</p>
+</footer>
