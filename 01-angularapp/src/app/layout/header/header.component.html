@@ -1,8 +1,0 @@
-<div class="announcement">Free shipping on orders ₹7,500+ <span></span> Complimentary samples with every order</div>
-<header>
-  <button class="mobile-menu" aria-label="Toggle menu" (click)="menuOpen.set(!menuOpen())">☰</button>
-  <div class="utility">⌕ Search</div>
-  <a class="brand" routerLink="/" (click)="closeMenu()">TWO<br><strong>ELEMENTS</strong><small>EARTH · WATER</small></a>
-  <div class="actions"><a routerLink="/login">♙ Account</a><a routerLink="/cart">♧ Cart ({{ cart.count() }})</a></div>
-  <nav [class.open]="menuOpen()"><a routerLink="/shop" (click)="closeMenu()" *ngFor="let item of navigation">{{ item }}</a></nav>
-</header>
